@@ -1,13 +1,13 @@
 ---
-title: "Biodiversityand Environmental Processes, with Plant Genetics;, Chemical and Physical Sciences; Forensic Anthropology; and Social Research"
-subtitle: "Research Cluster 5"
+title: "Stars and Galactic Structure, Nuclear and Energy Systems, Biological Materials, and Ecological and Computational Research"
+subtitle: "Research Cluster 6"
 format:
   html:
     page-layout: full
     toc: false
     embed-resources: true
 params:
-  cluster_number: 5
+  cluster_number: 6
   bundle_path: "../data_clean/analysis_bundles/community_bundles.rds"
   analysis_directory: "../data_clean/cluster_report_analysis"
 execute:

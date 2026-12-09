@@ -9,6 +9,8 @@ project:
     - cluster_reports/cluster_report_2.qmd
     - cluster_reports/cluster_report_3.qmd
     - cluster_reports/cluster_report_4.qmd
+    - cluster_reports/cluster_report_5.qmd
+    - cluster_reports/cluster_report_6.qmd
     - cluster_reports/cluster_report_7.qmd
     - about.qmd
 
@@ -35,6 +37,8 @@ website:
         text: Research Cluster 4
       - href: cluster_reports/cluster_report_5.qmd
         text: Research Cluster 5
+      - href: cluster_reports/cluster_report_6.qmd
+        text: Research Cluster 6
       - href: cluster_reports/cluster_report_7.qmd
         text: Research Cluster 7
 
