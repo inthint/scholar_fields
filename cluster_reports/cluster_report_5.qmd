@@ -1,6 +1,6 @@
 ---
 title: "Biodiversityand Environmental Processes, with Plant Genetics;, Chemical and Physical Sciences; Forensic Anthropology; and Social Research"
-subtitle: "Research Cluster 5"
+subtitle: "Cluster 5"
 format:
   html:
     page-layout: full

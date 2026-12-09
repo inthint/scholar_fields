@@ -1,6 +1,6 @@
 ---
 title: "Chemistry"
-subtitle: "Research Cluster 7"
+subtitle: "Cluster 7"
 format:
   html:
     page-layout: full

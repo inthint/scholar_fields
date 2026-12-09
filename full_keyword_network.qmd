@@ -60,15 +60,9 @@ The tables provide complementary ways of examining the same network.
 
 - The Keyword neighbours table allows a reader to select an exact keyword and retrieve all of the keywords directly connected to it, ordered by the strength of their co-occurrence. This value is a measure of how often the focal keyword and a particular neighbour appear together in the publication metadata. For example, searching for the keyword "health" in this table reveals that "health" and "canada" co-occur 9 times in this dataset.
 
-- The Cluster profiles table provides a compact overview of the vocabulary associated with each intellectual cluster.
-
-- The Cluster vocabulary table lists every keyword in the network by cluster, allowing readers to move beyond the most prominent keywords and examine more specialized areas that may be difficult to identify visually.
-
 - The Author lookup table will return the titles of publications of an author. This presented partly as a means of allowing those interested to think through and assess the coverage of the WoS database.
 
-The Cluster profiles and Cluster vocabulary look up tables provide insight into the structure of these clusters. The tables report each keyword's rank and degree.[^2]
-
-[^2]: Rank orders keywords within their own cluster according to degree, with Rank 1 indicating the most highly connected keyword in that cluster. Degree is the number of other keyword nodes to which a keyword is directly connected. A higher degree therefore indicates that the keyword is connected to a wider range of other keywords in the corpus. Rank and degree describe network connectedness and should not be interpreted as measures of research quality or importance.
+- The Research community lookup table is like a finding aid. Enter relevant terms and you'll be provided with links to associated communities. Critically: the terms in the look up come from my reading and understanding of the data–which means they might not quite be correct given that I'm a disciplinary outsider. Advise if things don't make sense.
 
 ```{r}
 #| include: false
@@ -1101,103 +1095,6 @@ neighbour_table_widget <-
   )
 
 
-# =============================================================================
-# COMPLETE cluster VOCABULARY TABLE
-# =============================================================================
-
-community_term_table <-
-  keyword_data |>
-
-  dplyr::select(
-
-    
-    keyword,
-    
-    cluster,
-
-    rank,
-
-    degree
-
-  ) |>
-
-  dplyr::arrange(
-
-    cluster,
-
-    rank
-
-  )
-
-
-# =============================================================================
-# cluster PROFILE TABLE
-# =============================================================================
-
-profile_top_n <-
-  12
-
-
-profile_supporting_n <-
-  25
-
-
-community_profile <-
-  keyword_data |>
-
-  dplyr::group_by(
-    cluster
-  ) |>
-
-  dplyr::arrange(
-    rank,
-    .by_group = TRUE
-  ) |>
-
-  dplyr::summarise(
-
-    n_keywords =
-      dplyr::n(),
-
-    central_keywords =
-      paste(
-
-        head(
-          keyword,
-          profile_top_n
-        ),
-
-        collapse =
-          "; "
-
-      ),
-
-    supporting_keywords =
-      paste(
-
-        head(
-
-          keyword[
-            rank > profile_top_n
-          ],
-
-          profile_supporting_n
-
-        ),
-
-        collapse =
-          "; "
-
-      ),
-
-    .groups =
-      "drop"
-
-  ) |>
-
-  dplyr::arrange(
-    cluster
-  )
 ```
 
 ## Interactive research network
@@ -1212,7 +1109,7 @@ network_interactive
 
 ## Keyword neighbours
 
-Enter or select an exact keyword to see all of the keywords directly connected to it. The table is ordered by co-occurrence strength, so the relationships that occur most frequently in the corpus appear first. Cluster, rank, and degree describe the neighbouring keyword rather than the focal keyword.
+Enter or select an exact keyword to see all of the keywords directly connected to it. The table is ordered by co-occurrence strength, so the relationships that occur most frequently in the corpus appear first. Cluster, rank, and degree describe the neighbouring keyword rather than the focal keyword.\[\^2\]
 
 ```{r}
 #| echo: false
@@ -1225,158 +1122,6 @@ htmltools::tagList(
 
   neighbour_table_widget
 
-)
-```
-
-## Cluster profiles
-
-The profile table provides a compact description of the vocabulary associated with each intellectual cluster.
-
-```{r}
-#| echo: false
-#| warning: false
-#| message: false
-
-DT::datatable(
-
-  community_profile,
-
-  rownames =
-    FALSE,
-
-  colnames =
-    c(
-      "Cluster",
-      "Number of keywords",
-      "Central keywords",
-      "Supporting keywords"
-    ),
-
-  options =
-    list(
-
-      pageLength =
-        10,
-
-      lengthChange =
-        FALSE,
-
-      paging =
-        TRUE,
-
-      searching =
-        TRUE,
-
-      ordering =
-        TRUE,
-
-      scrollX =
-        FALSE,
-
-      autoWidth =
-        TRUE,
-
-      columnDefs =
-        list(
-
-          list(
-            width = "70px",
-            targets = 0
-          ),
-
-          list(
-            width = "100px",
-            targets = 1
-          ),
-
-          list(
-            width = "450px",
-            targets = 2
-          ),
-
-          list(
-            width = "700px",
-            targets = 3
-          )
-
-        )
-    )
-)
-```
-
-## Cluster vocabulary
-
-The complete table contains all keywords in the network, organized by cluster and then by within-cluster rank.
-
-```{r}
-
-#| echo: false
-#| warning: false
-#| message: false
-
-DT::datatable(
-
-  community_term_table,
-
-  rownames = FALSE,
-
-
-  class = "display compact stripe hover",
-
-  colnames = c(
-    "Keyword",
-    "Cluster",
-    "Rank",
-    "Degree"
-  ),
-
-  options = list(
-
-    pageLength = 10,
-
-    lengthChange = FALSE,
-
-    paging = TRUE,
-
-    scrollX = FALSE,
-
-    autoWidth = FALSE,
-
-    columnDefs = list(
-
-      list(
-        targets = 0,
-        width = "40%"
-      ),
-
-      list(
-        targets = 1,
-        width = "20%",
-        className = "dt-center"
-      ),
-
-      list(
-        targets = 2,
-        width = "20%",
-        className = "dt-center"
-      ),
-
-      list(
-        targets = 3,
-        width = "20%",
-        className = "dt-center"
-      )
-
-    ),
-
-    order = list(
-      list(1, "asc"),
-      list(2, "asc")
-    ),
-
-    searchHighlight = TRUE
-
-  )
 )
 ```
 
@@ -1697,22 +1442,174 @@ htmltools::tagList(
 
 On this basis of the above, what begins to emerge is that the SMU-affiliated research corpus contains 7 research clusters whose "identities" have yet to be specified. Provisionally speaking however, and based on the keywords associated with each cluster, I think the following broad descriptions are reasonable.
 
-**Cluster 1 — Evolution and origins across geology, astronomy, and biology.** Research in this cluster asks how rocks, stars, and living populations came to be and what changed them over time. Geology is the main focus. Researchers use the composition and ages of rocks to trace the origins of magmas, explain how mineral deposits form, and reconstruct the histories of basins and continents. Atlantic Canada is a recurring setting, alongside southern Mexico and northwest China. In astronomy, the emphasis is on how stars form and develop. In biology, research on mate preferences and mating success addresses sexual selection, while work on kinship and gene flow examines population structure. A separate plant community uses DNA and physical traits to trace the ancestry of grasses. Corporate finance forms a distinct strand on how liquidity, debt, and conflicts of interest shape firms’ investment choices.
+**Cluster 1 — Evolution and origins across geology, astronomy, and biology.** Seven of this cluster’s ten communities examine geological change. Researchers use rock composition and ages to trace the sources of magmas, explain how mineral deposits form, and reconstruct the histories of basins and continents. Atlantic Canada provides several settings, from the North Mountain Basalt and Bay of Fundy to offshore sedimentary basins and the northern Appalachians. Other communities investigate ancient plate boundaries in southern Mexico and continental growth in northwest China. Stellar research examines how clouds collapse, young stars gather material, and planetary systems form. Biological research concerns sexual selection, kinship, and gene flow, while a plant community uses DNA and physical traits to reconstruct the ancestry of grasses and inform their classification. Corporate finance forms a separate strand on how liquidity, debt, and conflicts of interest within firms shape investment decisions.
 
-**Cluster 2 — Work, governance, and well-being.** Two communities examine different stages of working life. Personnel selection research asks how employers assess applicants and how applicants present themselves, while workplace research examines how supervision, job demands, and support relate to stress, safety, and job satisfaction. Research on gender and inequality connects to both through questions about access to employment and differences in earnings, while work on identity and belonging extends beyond the workplace. The two governance communities examine how authority is exercised in different settings. Corporate governance focuses on who oversees firms and what firms disclose. Environmental governance focuses on how institutions and communities manage resources, conserve ecosystems, and respond to climate change. A public health strand examines how physical activity fits into daily life and what limits participation.
+**Cluster 2 — Work, governance, and well-being.** Research in this cluster examines how organizations and social relationships shape opportunities, decisions, and health. Personnel selection research asks how employers assess applicants and how applicants present themselves, including in recorded video interviews. Workplace research examines how leadership, supervision, job demands, and support relate to burnout, safety, and job satisfaction. The gender and inequality community investigates differences in earnings and access to employment, alongside questions about sexuality, race, religion, identity, and belonging. Corporate governance research examines oversight, incentives, financial disclosure, and firm performance. Environmental governance takes questions about authority and participation into conservation, fisheries co-management, and climate adaptation, connecting resource decisions to livelihoods and food security. A public health community examines physical activity, time use, and barriers to participation. Research on sexual offending and responses to it also appears within the personnel selection and assessment community.
 
-**Cluster 3 — Active galaxies and black-hole accretion.** This cluster examines what happens when matter falls toward the massive black holes at the centres of active galaxies. X-ray observations are central to that inquiry. Researchers study how brightness changes over time and how radiation is emitted, absorbed, or reflected to learn about the gas and disks around these black holes. The focus is on processes near galactic centres, at a smaller scale than the galaxy formation and evolution studied in Cluster 4.
+**Cluster 3 — Radiation, accretion, and variability in black holes, stars, and galaxies.** This cluster examines how radiation reveals the behaviour of matter around astronomical objects. Black-hole research spans supermassive black holes in active galaxies and stellar-mass black holes in binary systems. Researchers use spectra, reflection, and changes in brightness to investigate accretion disks, black-hole spin, and surrounding gas. Studies of relativistic jets follow flares and emission across wavelengths, while another community asks how black-hole growth and feedback relate to star formation in host galaxies. Stellar research examines jets expelled by young stars and brightness variations associated with pulsation and accretion. X-ray observations also reveal turbulence and cooling in the hot gas between galaxies. Spectroscopy, detectors, and telescopes connect these inquiries through the measurement and interpretation of radiation. Several communities also contain chemical synthesis, crystal structure, spectroscopic detection, nuclear physics, genetic variation, and environmental research, extending the cluster beyond astronomy.
 
-**Cluster 4 — Galaxy formation, evolution, and large-scale structure.** Research in this cluster asks how galaxies form, build up their stars, and change over cosmic time. Sky surveys provide observations of galaxies at different distances and stages of development, while simulations help researchers interpret those patterns. The keywords point to comparisons of stellar mass, gas, dust, and star formation across galaxies and their environments. Star formation is also prominent in Cluster 1. Here it helps explain how whole galaxies develop, while in Cluster 1 the emphasis is on how individual stars and planetary systems form.
+**Cluster 4 — Galaxy formation, evolution, and large-scale cosmic structure.** This cluster connects the formation of stars within clouds to the development of galaxies and the distribution of matter across the universe. Studies of distant galaxies investigate early star formation and how escaping radiation contributed to reionization. Research on interstellar gas, dust, and stellar feedback examines the material available for forming stars and how stars change their surroundings. Survey-based communities compare stellar populations, mergers, galaxy structure, and the conditions under which galaxies continue or cease forming stars. Quasar research adds questions about accretion and radiation near central black holes. Cosmology uses simulations, galaxy clustering, and gravitational lensing to investigate dark matter, dark energy, and the growth of cosmic structure. Photometry, catalogues, distance estimates, and dust corrections support these comparisons. Other communities investigate the stellar halo and stellar pulsation, linking observations of individual stars to questions about galactic history.
 
-**Cluster 5 — Biodiversity and population dynamics.** This cluster examines how organisms are identified and how populations and ecological communities vary across environments. DNA sequences and physical traits provide evidence about which organisms are present and how they are related. Research on growth, abundance, and competition asks how populations change, while terms such as “temperature,” “water,” and “nitrogen” point to the conditions in which those changes occur. Forests, soils, plants, and fish indicate a range of land and freshwater settings. The genetic work overlaps with Cluster 1’s research on plant lineages, while the ecological vocabulary gives Cluster 5 a broader focus on how populations and communities vary.
+**Cluster 5 — Biodiversity, environmental processes, and biological variation.** Biological and environmental research recurs across this cluster’s communities. Studies of plant communities and soils connect biodiversity and ecosystem functioning to green roofs and urban green infrastructure. Other communities examine aquatic food webs and mercury accumulation, bat foraging and habitat use, forest lichens and microclimate, and invasive slugs in wetlands. Plant research connects genetic variation to crop traits and breeding, while physiological studies investigate responses to UV radiation and salt stress. The cluster also contains forensic anthropology on skeletal and facial variation, aqueous chemistry on ions and molecular interactions, and research on heat transfer in soils and materials. Insect–parasite relationships provide another biological strand. Social and economic research concerns organizational justice, collective action, inequality, migration, and regional activity. Vineyard yeasts and fermentation add a microbial focus. These subjects occur in both focused communities and groupings connected by terms such as growth, dynamics, temperature, and population.
 
-**Cluster 6 — Stellar properties, oscillations, and evolution.** This cluster focuses on how astronomers determine the properties of stars and use those measurements to understand how stars change. Measurements of brightness and spectra, alongside catalogues and models, help researchers estimate properties such as mass, age, and distance. Stellar oscillations provide clues to conditions inside stars, while rotation and motion help characterize stars and populations in the Milky Way. The emphasis on measuring and comparing stars complements Cluster 1’s work on how they form.
+**Cluster 6 — Stellar physics and measurement, alongside biological, engineering, and computational research.** The astronomical communities investigate stellar brightness, distances, interiors, and development. Research on variable stars connects distance measurement to the structure of the Milky Way. Photometry and spectroscopy support studies of binary stars and planetary systems, while models examine magnetic fields, pulsation, winds, and accretion. Asteroseismology probes stellar interiors through oscillations, and another community examines gas and star formation within galaxies. Nuclear research investigates isotopes and element formation alongside an instrumentation strand. The cluster also contains energy systems and queueing models, soil-property estimation and collagen mechanics, and research on bone strength and forensic skeletal variation. Bird research examines mating and reproductive success, while machine-learning applications address solar forecasting and financial prediction. A fisheries community connects ecosystem approaches with fishermen’s ecological knowledge. The cluster therefore includes several research strands alongside its astronomical focus.
 
-**Cluster 7 — Chemical structure, bonding, and reactivity.** The chemistry communities examine how atoms are arranged, how they bond, and how those arrangements influence reactions. Studies of metal complexes ask how the groups bound to a metal affect what the compound does, including its role in catalysis. X-ray methods, spectroscopy, and calculations help researchers characterize compounds and interpret their behaviour. These questions also arise in materials and biomedical research, from evaluating compounds for growing thin films to studying enzymes and the effects of chemical exposure. Renewable energy design adds an engineering strand concerned with how generation, storage, and control work together at the scale of an operating system.
-
-# Where next?
+**Cluster 7 — Chemical structure, bonding, and reactivity.** This cluster examines how compounds are made, how their atoms and molecules are arranged, and how those arrangements shape their behaviour. Several communities study metal complexes and the ligands bound to them, including how associations form or dissociate and how compounds participate in reactions. Catalysis research includes polymerization, cross-coupling, and the formation of carbon–nitrogen bonds. Main-group chemistry investigates compounds involving elements such as indium and bismuth, including the role of ligands in electron transfer. Crystallography, spectroscopy, and calculations recur across work on molecular structure, hydrogen-bond networks, and ionic liquids. Materials research evaluates metal compounds as precursors for atomic layer deposition. Biomedical strands concern antimicrobial compounds associated with tuberculosis research, cholinesterases in Alzheimer’s research, and chemical exposure and toxicity. Renewable energy system design adds an engineering community concerned with coordinating generation, storage, and control, including applications to desalination.Where next?
 
 In the same way that the all the keywords used in the SMU-affiliated corpus can be arranged in a network and "decomposed" into 7 clusters, each of these 7 clusters can be explored in the same way. "Decomposing" these research clusters allows for their structure to be explored more carefully, opening up an opportunity to think more clearly about what each of these 7 research clusters is "about"--and what this might say about the university as a whole.
 
-At the top of the page, you'll find links to details about each of the 7 research clusters. Things are in development, so not all the clusters have been explored.
+At the top of the page, you'll find links to details about each of the 7 research clusters.
+
+In the interest of navigating to a particular area of research, consult the research community lookup table below.
+
+## Find a research community {#community-navigation}
+
+Select a research term or phrase to see the communities associated with it. A term or phrase can lead to more than one community. Select a community title to open its report section.
+
+```{r}
+#| label: community-navigation-lookup
+#| echo: false
+#| warning: false
+#| message: false
+
+# I load the reviewed navigation terms and their community destinations.
+navigation_terms <- readr::read_csv(
+  here::here("data_clean", "community_navigation_terms.csv"),
+  col_types = readr::cols(.default = readr::col_character()),
+  show_col_types = FALSE
+)
+
+# I normalize punctuation and case so hyphenated and spaced variants match.
+# I match whole words or phrases, so 'CO' does not also match 'cobalt'.
+navigation_key <- function(x) {
+  x |>
+    stringr::str_to_lower() |>
+    stringr::str_replace_all("[^\\p{L}\\p{N}]+", " ") |>
+    stringr::str_trim()
+}
+
+navigation_terms <- navigation_terms |>
+  dplyr::mutate(term_key = navigation_key(term)) |>
+  dplyr::filter(!is.na(term_key), nzchar(term_key)) |>
+  dplyr::distinct(cluster_number, community_number, term_key, .keep_all = TRUE)
+
+# I offer each normalized term once, even when it has several destinations.
+navigation_choices <- navigation_terms |>
+  dplyr::distinct(term_key, .keep_all = TRUE) |>
+  dplyr::arrange(term_key)
+
+# I build one result row per community and retain all its searchable phrases.
+navigation_communities <- navigation_terms |>
+  dplyr::mutate(
+    cluster_number = as.integer(cluster_number),
+    community_number = as.integer(community_number)
+  ) |>
+  dplyr::arrange(cluster_number, community_number) |>
+  dplyr::group_by(cluster_number, community_number) |>
+  dplyr::summarise(
+    community_title = dplyr::first(community_title),
+    report_url = dplyr::first(report_url),
+    terms = list(term),
+    term_keys = list(term_key),
+    .groups = "drop"
+  )
+
+navigation_rows <- lapply(seq_len(nrow(navigation_communities)), function(i) {
+  community <- navigation_communities[i, ]
+
+  htmltools::tags$tr(
+    hidden = "hidden",
+    `data-terms` = as.character(jsonlite::toJSON(community$terms[[1]])),
+    `data-term-keys` = as.character(jsonlite::toJSON(community$term_keys[[1]])),
+    htmltools::tags$td(community$cluster_number),
+    htmltools::tags$td(community$community_number),
+    htmltools::tags$td(
+      htmltools::tags$a(
+        href = community$report_url,
+        community$community_title
+      )
+    ),
+    htmltools::tags$td(class = "matching-terms")
+  )
+})
+
+# I use a dropdown and a plain table, with blank results until a term is chosen.
+htmltools::tags$div(
+  class = "community-navigation-lookup",
+  htmltools::tags$style(htmltools::HTML("
+    .community-navigation-lookup tr[hidden] { display: none !important; }
+    .community-navigation-lookup select {
+      display: block; width: 100%; max-width: 42rem; margin-top: 0.4rem;
+    }
+    .community-navigation-lookup table {
+      width: 100%; margin-top: 0.75rem; font-size: 0.9rem;
+    }
+    .community-navigation-lookup th,
+    .community-navigation-lookup td {
+      text-align: left; vertical-align: top;
+      padding: 0.5rem; overflow-wrap: anywhere;
+    }
+  ")),
+  htmltools::tags$label(`for` = "community-navigation-term", "Research term"),
+  htmltools::tags$select(
+    id = "community-navigation-term",
+    htmltools::tags$option(value = "", "Select a term"),
+    lapply(seq_len(nrow(navigation_choices)), function(i) {
+      htmltools::tags$option(
+        value = navigation_choices$term_key[[i]],
+        navigation_choices$term[[i]]
+      )
+    })
+  ),
+  htmltools::tags$p(
+    class = "navigation-status",
+    role = "status",
+    `aria-live` = "polite",
+    "Select a term to see matching communities."
+  ),
+  htmltools::tags$table(
+    class = "table",
+    htmltools::tags$caption(class = "visually-hidden", "Matching research communities"),
+    htmltools::tags$thead(htmltools::tags$tr(
+      lapply(c("Cluster", "Community", "Research community", "Matching terms"),
+             function(label) htmltools::tags$th(scope = "col", label))
+    )),
+    htmltools::tags$tbody(navigation_rows)
+  ),
+  htmltools::tags$script(htmltools::HTML("
+    (() => {
+      // I scope this control to its own results table.
+      const lookup = document.currentScript.parentElement;
+      const select = lookup.querySelector('select');
+      const status = lookup.querySelector('.navigation-status');
+      const rows = Array.from(lookup.querySelectorAll('tbody tr')).map(row => ({
+        row: row,
+        terms: JSON.parse(row.dataset.terms),
+        keys: JSON.parse(row.dataset.termKeys)
+      }));
+
+      function updateResults() {
+        const selected = select.value;
+        let count = 0;
+
+        // I return every community containing the selected whole word or phrase.
+        rows.forEach(item => {
+          const matched = item.terms.filter((term, index) =>
+            selected && (' ' + item.keys[index] + ' ').includes(' ' + selected + ' ')
+          );
+          item.row.hidden = matched.length === 0;
+          item.row.querySelector('.matching-terms').textContent = matched.join('; ');
+          if (matched.length > 0) count += 1;
+        });
+
+        status.textContent = selected
+          ? count + (count === 1 ? ' community found.' : ' communities found.')
+          : 'Select a term to see matching communities.';
+      }
+
+      select.addEventListener('change', updateResults);
+      updateResults();
+    })();
+  "))
+)
+```

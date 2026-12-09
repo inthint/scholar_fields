@@ -1,6 +1,6 @@
 ---
 title: "Galaxy formation, evolution, and cosmic structure"
-subtitle: "Research Cluster 4"
+subtitle: "Cluster 4"
 format:
   html:
     page-layout: full

@@ -28,19 +28,19 @@ website:
       - href: full_keyword_network.qmd
         text: Describing the Keyword Network
       - href: cluster_reports/cluster_report_1.qmd
-        text: Research Cluster 1
+        text: Cluster 1
       - href: cluster_reports/cluster_report_2.qmd
-        text: Research Cluster 2
+        text: Cluster 2
       - href: cluster_reports/cluster_report_3.qmd
-        text: Research Cluster 3
+        text: Cluster 3
       - href: cluster_reports/cluster_report_4.qmd
-        text: Research Cluster 4
+        text: Cluster 4
       - href: cluster_reports/cluster_report_5.qmd
-        text: Research Cluster 5
+        text: Cluster 5
       - href: cluster_reports/cluster_report_6.qmd
-        text: Research Cluster 6
+        text: Cluster 6
       - href: cluster_reports/cluster_report_7.qmd
-        text: Research Cluster 7
+        text: Cluster 7
 
 format:
   html:

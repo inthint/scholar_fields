@@ -1,6 +1,6 @@
 ---
 title: "Stars and Galactic Structure, Nuclear and Energy Systems, Biological Materials, and Ecological and Computational Research"
-subtitle: "Research Cluster 6"
+subtitle: "Cluster 6"
 format:
   html:
     page-layout: full

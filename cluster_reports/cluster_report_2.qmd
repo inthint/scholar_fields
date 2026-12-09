@@ -1,6 +1,6 @@
 ---
 title: "Work, governance, and well-being"
-subtitle: "Research Cluster 2"
+subtitle: "Cluster 2"
 format:
   html:
     page-layout: full

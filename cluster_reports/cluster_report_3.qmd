@@ -1,6 +1,6 @@
 ---
 title: "Accretion, radiation, and variability in astronomy"
-subtitle: "Research Cluster 3"
+subtitle: "Cluster 3"
 format:
   html:
     page-layout: full
